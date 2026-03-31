@@ -14,6 +14,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -63,5 +66,12 @@ public class UserServiceImpl implements UserService {
         return AuthResponseDTO.builder().token(jwtUtil.generateToken(user.getUsername())).build();
     }
 
+    @Override
+    public List<UserResponseDTO> getAllUsers() {
+        log.debug("Fetching all users");
+        return userRepository.findAll().stream()
+                .map(user -> new UserResponseDTO(user.getId(), user.getUsername(), user.getEmail()))
+                .collect(Collectors.toList());
+    }
 
 }

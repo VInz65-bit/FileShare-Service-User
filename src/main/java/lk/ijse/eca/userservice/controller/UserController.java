@@ -15,6 +15,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/users")
@@ -38,6 +41,13 @@ public class UserController {
             @Valid @RequestBody UserRequestDTO dto){
         log.info("POST /api/v1/users/login - Username: {}", dto.getUsername());
         AuthResponseDTO response = userService.login(dto);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<UserResponseDTO>> getAllUsers(){
+        log.info("GET /api/v1/users");
+        List<UserResponseDTO> response = userService.getAllUsers();
         return ResponseEntity.ok(response);
     }
 
